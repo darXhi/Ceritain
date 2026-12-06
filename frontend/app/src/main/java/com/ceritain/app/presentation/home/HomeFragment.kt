@@ -1,0 +1,76 @@
+package com.ceritain.app.presentation.home
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.content.Intent
+import android.net.Uri
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
+import com.ceritain.app.core.preferences.UserPreferences
+import com.ceritain.app.data.repository.DummyArticleRepositoryImpl
+import com.ceritain.app.data.repository.DummyAuthRepositoryImpl
+import com.ceritain.app.data.repository.DummyNotificationRepositoryImpl
+import com.ceritain.app.data.repository.DummyScheduleRepositoryImpl
+import com.ceritain.app.databinding.FragmentHomeBinding
+
+class HomeFragment : Fragment() {
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var viewModel: HomeViewModel
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View {
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, state: Bundle?) {
+        super.onViewCreated(view, state)
+        val prefs = UserPreferences.getInstance(requireContext())
+        val schedule = DummyScheduleRepositoryImpl()
+        val factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T =
+                HomeViewModel(
+                    DummyAuthRepositoryImpl(prefs), schedule,
+                    DummyArticleRepositoryImpl(), DummyNotificationRepositoryImpl()
+                ) as T
+        }
+        viewModel = ViewModelProvider(this, factory)[HomeViewModel::class.java]
+        viewModel.greetingMessage.observe(viewLifecycleOwner) { binding.tvGreeting.text = "REFLEKSI ${it.removePrefix("Selamat ").uppercase()}" }
+        viewModel.user.observe(viewLifecycleOwner) { binding.tvName.text = "Halo, ${it?.fullName?.substringBefore(" ") ?: "Sarah"} ✨" }
+        viewModel.upcomingAppointment.observe(viewLifecycleOwner) { appointment ->
+            binding.tvAppointment.text = appointment?.doctorName ?: "Belum ada jadwal konsultasi"
+            binding.tvAppointmentDetails.text = appointment?.let { "${it.date}  •  ${it.timeSlot}  •  ${it.method}" } ?: ""
+        }
+        val moods = listOf(
+            binding.moodHappy to "Hari ini terasa menyenangkan.",
+            binding.moodCalm to "Nikmati ketenteraman dan keheningan saat ini.",
+            binding.moodTired to "Beristirahat sejenak juga bagian dari merawat diri.",
+            binding.moodAnxious to "Tarik napas perlahan. Kamu tidak sendirian.",
+            binding.moodSad to "Perasaanmu valid. Beri dirimu ruang untuk merasakannya."
+        )
+        fun selectMood(selected: TextView, message: String) {
+            moods.forEach { (view, _) ->
+                val active = view === selected
+                view.background = GradientDrawable().apply {
+                    cornerRadius = 16f * resources.displayMetrics.density
+                    setColor(Color.parseColor(if (active) "#B84670" else "#F9EDF2"))
+                }
+                view.setTextColor(Color.parseColor(if (active) "#FFFFFF" else "#554245"))
+            }
+            binding.tvMoodFeedback.text = message
+        }
+        moods.forEach { (view, message) -> view.setOnClickListener { selectMood(view, message) } }
+        selectMood(binding.moodCalm, moods[1].second)
+        binding.btnEmergency.setOnClickListener {
+            startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:119")))
+        }
+    }
+
+    override fun onDestroyView() { _binding = null; super.onDestroyView() }
+}

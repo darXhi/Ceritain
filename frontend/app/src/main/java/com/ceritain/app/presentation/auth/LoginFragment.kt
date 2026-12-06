@@ -94,7 +94,7 @@ class LoginFragment : Fragment() {
             }
         }
 
-        viewModel.navigationToHome.observe(viewLifecycleOwner) {
+        viewModel.navigationToHome.observe(viewLifecycleOwner) { _: Unit? ->
             findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
         }
     }

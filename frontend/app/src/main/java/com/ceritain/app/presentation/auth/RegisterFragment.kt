@@ -93,7 +93,7 @@ class RegisterFragment : Fragment() {
             }
         }
 
-        viewModel.navigationToLogin.observe(viewLifecycleOwner) {
+        viewModel.navigationToLogin.observe(viewLifecycleOwner) { _: Unit? ->
             findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
         }
     }

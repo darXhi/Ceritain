@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Ceritain Color Palette -->
-    <color name="primary">#739B8B</color>
-    <color name="primary_dark">#527566</color>
-    <color name="secondary">#DCE9E2</color>
-    <color name="background">#F8FAF7</color>
+    <color name="primary">#B84670</color>
+    <color name="primary_dark">#78364F</color>
+    <color name="secondary">#FADCE7</color>
+    <color name="background">#FFF4F7</color>
     <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#263A32</color>
-    <color name="text_secondary">#7A8981</color>
+    <color name="text_primary">#554245</color>
+    <color name="text_secondary">#927B84</color>
     <color name="accent">#E9DDF4</color>
     <color name="error">#C65B5B</color>
 

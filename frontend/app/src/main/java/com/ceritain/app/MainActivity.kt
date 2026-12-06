@@ -23,6 +23,14 @@ class MainActivity : AppCompatActivity() {
         navController = navHostFragment.navController
 
         binding.bottomNavigation.setupWithNavController(navController)
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            if (item.itemId == R.id.homeFragment) {
+                navController.navigate(R.id.homeFragment)
+                true
+            } else {
+                false
+            }
+        }
 
         // Show bottom navigation ONLY on the 4 main tabs
         val mainDestinations = setOf(
