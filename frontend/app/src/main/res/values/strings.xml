@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ceritain</string>
+    <string name="app_tagline">Kesehatan Mental &amp; Konsultasi Profesional</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_konsultasi">Konsultasi</string>
+    <string name="nav_komunitas">Komunitas</string>
+    <string name="nav_jadwal">Jadwal</string>
+
+    <!-- Emergency Disclaimer -->
+    <string name="emergency_disclaimer">Ceritain bukan layanan darurat. Jika Anda atau seseorang yang Anda kenal dalam kondisi krisis atau membahayakan diri, segera hubungi 119 atau layanan medis terdekat.</string>
+
+    <!-- General -->
+    <string name="loading">Memuat...</string>
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="empty_data">Tidak ada data ditemukan.</string>
+    <string name="simulated_data_warning">Catatan: Data ini merupakan data simulasi untuk kebutuhan demonstrasi frontend.</string>
+</resources>

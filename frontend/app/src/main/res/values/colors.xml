@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ceritain Color Palette -->
+    <color name="primary">#739B8B</color>
+    <color name="primary_dark">#527566</color>
+    <color name="secondary">#DCE9E2</color>
+    <color name="background">#F8FAF7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#263A32</color>
+    <color name="text_secondary">#7A8981</color>
+    <color name="accent">#E9DDF4</color>
+    <color name="error">#C65B5B</color>
+
+    <!-- Additional UI state colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="divider">#E0E7E3</color>
+    <color name="light_gray">#F0F4F2</color>
+    <color name="star_yellow">#FFB800</color>
+    <color name="status_green">#2E7D32</color>
+    <color name="status_green_bg">#E8F5E9</color>
+    <color name="status_orange">#EF6C00</color>
+    <color name="status_orange_bg">#FFF3E0</color>
+    <color name="status_red">#C65B5B</color>
+    <color name="status_red_bg">#FFEBEE</color>
+    <color name="status_blue">#1976D2</color>
+    <color name="status_blue_bg">#E3F2FD</color>
+    <color name="status_gray">#757575</color>
+    <color name="status_gray_bg">#F5F5F5</color>
+</resources>
