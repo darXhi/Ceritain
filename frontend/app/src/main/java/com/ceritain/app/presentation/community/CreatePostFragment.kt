@@ -20,8 +20,11 @@ class CreatePostFragment : Stage2PageFragment(R.layout.fragment_create_post) {
         space()
         var category = "Curhat"
         choices(listOf("Curhat", "Motivasi", "Dukungan")) { category = it }
-        var anonymous = false
-        choices(listOf("Nama saya", "Anonim")) { anonymous = it == "Anonim" }
+        var anonymous = Stage2UiState.createAnonymous
+        choices(listOf("Nama saya", "Anonim"), if (anonymous) "Anonim" else "Nama saya") {
+            anonymous = it == "Anonim"
+            Stage2UiState.createAnonymous = anonymous
+        }
         button("Publikasikan") {
             val value = message.text.toString().trim()
             if (value.isBlank()) {

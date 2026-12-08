@@ -42,17 +42,21 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        // Show bottom navigation ONLY on the 4 main tabs
+        // The booking reference also shows the main navigation.
         val mainDestinations = setOf(
             R.id.homeFragment,
             R.id.consultationFragment,
             R.id.communityFragment,
-            R.id.scheduleFragment
+            R.id.scheduleFragment,
+            R.id.bookingFragment
         )
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             if (destination.id in mainDestinations) {
                 binding.bottomNavigation.visibility = View.VISIBLE
+                if (destination.id == R.id.bookingFragment) {
+                    binding.bottomNavigation.menu.findItem(R.id.scheduleFragment).isChecked = true
+                }
             } else {
                 binding.bottomNavigation.visibility = View.GONE
             }

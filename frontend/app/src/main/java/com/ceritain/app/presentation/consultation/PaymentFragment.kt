@@ -14,8 +14,6 @@ import kotlinx.coroutines.launch
 class PaymentFragment : Stage2PageFragment(R.layout.fragment_payment) {
     override fun onViewCreated(view: View, state: Bundle?) {
         super.onViewCreated(view, state)
-        line("LANGKAH 2 DARI 3", 12f, true, R.color.primary)
-        space()
         viewLifecycleOwner.lifecycleScope.launch {
             val draft = Stage2UiState.booking
             val doctor = Stage2UiState.consultation.getDoctorById(draft.doctorId).first()
@@ -28,11 +26,25 @@ class PaymentFragment : Stage2PageFragment(R.layout.fragment_payment) {
             card("Rincian pembayaran", "Biaya sesi Rp " + doctor.price,
                 "Biaya layanan Rp " + AppConstants.APP_FEE,
                 "Total Rp " + (doctor.price + AppConstants.APP_FEE))
-            line("Metode pembayaran", 16f, true); space()
-            choices(listOf("Transfer bank", "E-wallet", "QRIS"), draft.paymentMethod) {
-                Stage2UiState.booking = Stage2UiState.booking.copy(paymentMethod = it)
+            val methods = card("Metode pembayaran")
+            val options = listOf("Transfer bank", "E-wallet", "QRIS")
+            val rows = mutableListOf<android.widget.TextView>()
+            options.forEach { option ->
+                val row = text(option, 14f, tint = R.color.text_primary).apply {
+                    setPadding(dp(8), dp(11), dp(8), dp(11))
+                    setOnClickListener {
+                        Stage2UiState.booking = Stage2UiState.booking.copy(paymentMethod = option)
+                        rows.forEach { view ->
+                            view.background = rounded(if (view === this) R.color.secondary else R.color.surface)
+                            view.setTextColor(color(if (view === this) R.color.primary else R.color.text_primary))
+                        }
+                    }
+                }
+                row.background = rounded(if (option == draft.paymentMethod) R.color.secondary else R.color.surface)
+                rows.add(row)
+                methods.addView(row)
             }
-            val pay = button("Bayar Rp " + (doctor.price + AppConstants.APP_FEE)) {
+            val pay = button("Bayar Rp " + (doctor.price + AppConstants.APP_FEE), footer ?: content) {
                 payAction()
             }
             pay.tag = "pay"
@@ -40,7 +52,7 @@ class PaymentFragment : Stage2PageFragment(R.layout.fragment_payment) {
     }
 
     private fun payAction() {
-        val pay = content.findViewWithTag<View>("pay") ?: return
+        val pay = (footer ?: content).findViewWithTag<View>("pay") ?: return
         pay.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             val draft = Stage2UiState.booking

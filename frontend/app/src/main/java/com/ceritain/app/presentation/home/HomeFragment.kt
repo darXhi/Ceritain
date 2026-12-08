@@ -91,6 +91,8 @@ class HomeFragment : Fragment() {
         binding.notificationShortcut.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.notificationFragment) }
         binding.profileShortcut.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.profileFragment) }
         binding.tvAppointment.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.appointmentDetailFragment) }
+        binding.seeAllSchedule.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.scheduleFragment) }
+        binding.enterConsultationRoom.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.consultationRoomFragment) }
     }
 
     override fun onDestroyView() { _binding = null; super.onDestroyView() }

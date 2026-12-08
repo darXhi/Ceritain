@@ -42,4 +42,7 @@
     <color name="status_blue_bg">#E3F2FD</color>
     <color name="status_gray">#757575</color>
     <color name="status_gray_bg">#F5F5F5</color>
+    <color name="video_surface">#49323E</color>
+    <color name="video_stage">#E5C5D2</color>
+    <color name="video_ink">#99516B</color>
 </resources>

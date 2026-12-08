@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:background="@color/background">
+    <ImageView
+        android:layout_width="110dp"
+        android:layout_height="38dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_logo_backdrop"
+        android:contentDescription="Ceritain"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ceritain_logo" />
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="end|center_vertical"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingEnd="12dp">
+        <ImageView
+            android:id="@+id/main_notification"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:contentDescription="Notifikasi"
+            android:padding="11dp"
+            android:src="@drawable/figma_icon_9"
+            android:tint="@color/text_primary" />
+        <ImageView
+            android:id="@+id/main_profile"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_profile_circle"
+            android:clipToOutline="true"
+            android:contentDescription="Profil"
+            android:padding="5dp"
+            android:src="@drawable/profile_photo" />
+    </LinearLayout>
+</FrameLayout>

@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -19,11 +20,12 @@ import androidx.navigation.fragment.findNavController
 import com.ceritain.app.R
 
 /** Reusable Android views for the Stage 2 screen-specific XML layouts. */
-abstract class Stage2PageFragment(@LayoutRes private val layoutId: Int) : Fragment() {
+abstract class Stage2PageFragment(@param:LayoutRes private val layoutId: Int) : Fragment() {
     protected lateinit var content: LinearLayout
-    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+    protected var footer: LinearLayout? = null
+    protected fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
     protected fun color(id: Int) = ContextCompat.getColor(requireContext(), id)
-    private fun rounded(fill: Int, stroke: Int? = null) = GradientDrawable().apply {
+    protected fun rounded(fill: Int, stroke: Int? = null) = GradientDrawable().apply {
         setColor(color(fill))
         cornerRadius = dp(16).toFloat()
         if (stroke != null) setStroke(dp(1), color(stroke))
@@ -32,12 +34,15 @@ abstract class Stage2PageFragment(@LayoutRes private val layoutId: Int) : Fragme
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View {
         val root = inflater.inflate(layoutId, container, false)
         content = root.findViewById(R.id.screen_content)
+        footer = root.findViewById(R.id.screen_footer)
         root.findViewById<View>(R.id.screen_back)?.apply {
-            visibility = if (findNavController().currentDestination?.id in setOf(
+            if (findNavController().currentDestination?.id in setOf(
                     R.id.consultationFragment, R.id.communityFragment, R.id.scheduleFragment
-                )) View.GONE else View.VISIBLE
+                )) visibility = View.GONE
             setOnClickListener { findNavController().navigateUp() }
         }
+        root.findViewById<View>(R.id.main_notification)?.setOnClickListener { go(R.id.notificationFragment) }
+        root.findViewById<View>(R.id.main_profile)?.setOnClickListener { go(R.id.profileFragment) }
         return root
     }
 
@@ -59,6 +64,7 @@ abstract class Stage2PageFragment(@LayoutRes private val layoutId: Int) : Fragme
         val box = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
             background = rounded(R.color.surface)
+            elevation = dp(1).toFloat()
             setPadding(dp(16), dp(16), dp(16), dp(16))
         }
         lines.forEachIndexed { i, value ->
@@ -71,19 +77,21 @@ abstract class Stage2PageFragment(@LayoutRes private val layoutId: Int) : Fragme
         space()
         return box
     }
-    protected fun button(value: String, onClick: () -> Unit): TextView {
-        val view = text(value, 14f, true, R.color.on_action).apply {
-            gravity = Gravity.CENTER
-            minHeight = dp(48)
-            background = rounded(R.color.primary)
-            setPadding(dp(12), dp(10), dp(12), dp(10))
-            setOnClickListener { onClick() }
-        }
-        content.addView(view, LinearLayout.LayoutParams(-1, -2))
-        space()
+    protected fun button(value: String, target: LinearLayout = content, onClick: () -> Unit): TextView {
+        val view = actionView(value, onClick)
+        target.addView(view, LinearLayout.LayoutParams(-1, -2))
+        if (target === content) space()
         return view
     }
-    protected fun input(hint: String, multiline: Boolean = false): EditText {
+    protected fun actionView(value: String, onClick: () -> Unit, filled: Boolean = true): TextView =
+        text(value, 14f, true, if (filled) R.color.on_action else R.color.primary).apply {
+            gravity = Gravity.CENTER
+            minHeight = dp(44)
+            background = rounded(if (filled) R.color.primary else R.color.secondary)
+            setPadding(dp(14), dp(9), dp(14), dp(9))
+            setOnClickListener { onClick() }
+        }
+    protected fun input(hint: String, multiline: Boolean = false, target: LinearLayout = content): EditText {
         val view = AppCompatEditText(requireContext()).apply {
             this.hint = hint
             textSize = 14f
@@ -94,8 +102,8 @@ abstract class Stage2PageFragment(@LayoutRes private val layoutId: Int) : Fragme
             background = rounded(R.color.surface, R.color.input_stroke)
             setPadding(dp(16), dp(12), dp(16), dp(12))
         }
-        content.addView(view, LinearLayout.LayoutParams(-1, -2))
-        space()
+        target.addView(view, LinearLayout.LayoutParams(-1, -2))
+        if (target === content) space()
         return view
     }
     protected fun choices(values: List<String>, selected: String = values.first(), onSelect: (String) -> Unit): LinearLayout {
@@ -114,12 +122,17 @@ abstract class Stage2PageFragment(@LayoutRes private val layoutId: Int) : Fragme
                     }
                 }
             }
-            row.addView(chip, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(5) })
+            row.addView(chip, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) })
             val active = value == selected
             chip.background = rounded(if (active) R.color.primary else R.color.surface)
             chip.setTextColor(color(if (active) R.color.on_action else R.color.text_primary))
         }
-        content.addView(row, LinearLayout.LayoutParams(-1, -2))
+        val scroll = HorizontalScrollView(requireContext()).apply {
+            isHorizontalScrollBarEnabled = false
+            clipToPadding = false
+            addView(row)
+        }
+        content.addView(scroll, LinearLayout.LayoutParams(-1, -2))
         space()
         return row
     }

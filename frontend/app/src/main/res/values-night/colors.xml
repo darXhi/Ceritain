@@ -31,4 +31,7 @@
     <color name="status_red_bg">#4A2B33</color>
     <color name="status_blue_bg">#2B394D</color>
     <color name="status_gray_bg">#3A3338</color>
+    <color name="video_surface">#332631</color>
+    <color name="video_stage">#5A3F50</color>
+    <color name="video_ink">#FFE7EE</color>
 </resources>

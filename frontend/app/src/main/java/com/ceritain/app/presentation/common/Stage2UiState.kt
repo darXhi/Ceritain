@@ -15,6 +15,7 @@ object Stage2UiState {
     var latestAppointmentId: String? = null
     val chatMessages = mutableMapOf<String, MutableList<String>>()
     var profilePreview: ProfilePreview? = null
+    var createAnonymous = false
 }
 
 data class BookingDraft(
@@ -22,7 +23,8 @@ data class BookingDraft(
     val date: String = "",
     val timeSlot: String = "",
     val method: String = "Chat Interaktif",
-    val paymentMethod: String = "Transfer bank"
+    val paymentMethod: String = "Transfer bank",
+    val note: String = ""
 )
 
 data class ProfilePreview(val name: String, val phone: String, val email: String)
