@@ -4,6 +4,7 @@
 **/build/
 local.properties
 *.iml
+references/
 
 # Android Studio
 .idea/

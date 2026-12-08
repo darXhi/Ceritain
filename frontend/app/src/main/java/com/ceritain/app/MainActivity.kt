@@ -3,6 +3,7 @@ package com.ceritain.app
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
@@ -16,6 +17,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navController: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val theme = getSharedPreferences("ceritain_ui", MODE_PRIVATE).getString("theme", "system")
+        AppCompatDelegate.setDefaultNightMode(when (theme) {
+            "light" -> AppCompatDelegate.MODE_NIGHT_NO
+            "dark" -> AppCompatDelegate.MODE_NIGHT_YES
+            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        })
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -31,12 +38,8 @@ class MainActivity : AppCompatActivity() {
 
         binding.bottomNavigation.setupWithNavController(navController)
         binding.bottomNavigation.setOnItemSelectedListener { item ->
-            if (item.itemId == R.id.homeFragment) {
-                navController.navigate(R.id.homeFragment)
-                true
-            } else {
-                false
-            }
+            if (item.itemId != navController.currentDestination?.id) navController.navigate(item.itemId)
+            true
         }
 
         // Show bottom navigation ONLY on the 4 main tabs

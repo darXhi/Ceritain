@@ -184,4 +184,24 @@
         android:label="Ruang Konsultasi"
         tools:layout="@layout/fragment_consultation_room" />
 
+    <fragment
+        android:id="@+id/paymentSuccessFragment"
+        android:name="com.ceritain.app.presentation.consultation.PaymentSuccessFragment"
+        android:label="Pembayaran Berhasil"
+        tools:layout="@layout/fragment_payment_success" />
+    <fragment
+        android:id="@+id/chatConsultationFragment"
+        android:name="com.ceritain.app.presentation.room.ChatConsultationFragment"
+        android:label="Chat Konsultasi"
+        tools:layout="@layout/fragment_chat_consultation" />
+    <fragment
+        android:id="@+id/videoCallFragment"
+        android:name="com.ceritain.app.presentation.room.VideoCallFragment"
+        android:label="Video Call"
+        tools:layout="@layout/fragment_video_call" />
+    <fragment
+        android:id="@+id/themeSelectorFragment"
+        android:name="com.ceritain.app.presentation.profile.ThemeSelectorFragment"
+        android:label="Tema Aplikasi"
+        tools:layout="@layout/fragment_theme_selector" />
 </navigation>

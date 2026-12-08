@@ -12,6 +12,7 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.lifecycle.ViewModelProvider
 import com.ceritain.app.core.preferences.UserPreferences
 import com.ceritain.app.data.repository.DummyArticleRepositoryImpl
@@ -87,6 +88,9 @@ class HomeFragment : Fragment() {
         binding.btnEmergency.setOnClickListener {
             startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:119")))
         }
+        binding.notificationShortcut.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.notificationFragment) }
+        binding.profileShortcut.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.profileFragment) }
+        binding.tvAppointment.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.appointmentDetailFragment) }
     }
 
     override fun onDestroyView() { _binding = null; super.onDestroyView() }
