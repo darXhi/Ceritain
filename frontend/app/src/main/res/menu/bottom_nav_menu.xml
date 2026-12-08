@@ -2,21 +2,21 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/homeFragment"
-        android:icon="@drawable/ic_beranda"
+        android:icon="@drawable/figma_icon_10"
         android:title="@string/nav_beranda" />
 
     <item
         android:id="@+id/consultationFragment"
-        android:icon="@drawable/ic_konsultasi"
+        android:icon="@drawable/figma_icon_11"
         android:title="@string/nav_konsultasi" />
 
     <item
         android:id="@+id/communityFragment"
-        android:icon="@drawable/ic_komunitas"
+        android:icon="@drawable/figma_icon_12"
         android:title="@string/nav_komunitas" />
 
     <item
         android:id="@+id/scheduleFragment"
-        android:icon="@drawable/ic_jadwal"
+        android:icon="@drawable/figma_icon_13"
         android:title="@string/nav_jadwal" />
 </menu>
