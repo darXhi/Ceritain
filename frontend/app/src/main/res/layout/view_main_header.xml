@@ -26,14 +26,13 @@
             android:padding="11dp"
             android:src="@drawable/figma_icon_9"
             android:tint="@color/text_primary" />
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/main_profile"
             android:layout_width="42dp"
             android:layout_height="42dp"
             android:background="@drawable/bg_profile_circle"
-            android:clipToOutline="true"
             android:contentDescription="Profil"
-            android:padding="5dp"
+            android:scaleType="centerCrop"
             android:src="@drawable/profile_photo" />
     </LinearLayout>
 </FrameLayout>

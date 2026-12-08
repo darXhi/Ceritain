@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.lifecycle.ViewModelProvider
 import com.ceritain.app.core.preferences.UserPreferences
+import com.ceritain.app.presentation.profile.ProfilePhoto
 import com.ceritain.app.data.repository.DummyArticleRepositoryImpl
 import com.ceritain.app.data.repository.DummyAuthRepositoryImpl
 import com.ceritain.app.data.repository.DummyNotificationRepositoryImpl
@@ -96,4 +97,9 @@ class HomeFragment : Fragment() {
     }
 
     override fun onDestroyView() { _binding = null; super.onDestroyView() }
+
+    override fun onResume() {
+        super.onResume()
+        ProfilePhoto.show(binding.profileShortcut)
+    }
 }

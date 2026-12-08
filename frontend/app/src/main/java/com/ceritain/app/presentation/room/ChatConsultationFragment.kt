@@ -25,8 +25,10 @@ class ChatConsultationFragment : Stage2PageFragment(R.layout.fragment_chat_consu
             line("Online • Percakapan privat", 12f, tint = R.color.primary)
             space()
             button("Video call") {
-                if (appointment != null) go(R.id.videoCallFragment, "appointmentId", appointment.id)
-                else go(R.id.videoCallFragment)
+                if (!findNavController().popBackStack(R.id.videoCallFragment, false)) {
+                    if (appointment != null) go(R.id.videoCallFragment, "appointmentId", appointment.id)
+                    else go(R.id.videoCallFragment)
+                }
             }
             line("Hari ini • 10.00", 12f, tint = R.color.text_secondary)
             space()

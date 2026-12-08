@@ -18,6 +18,8 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.ceritain.app.R
+import com.ceritain.app.presentation.profile.ProfilePhoto
+import android.widget.ImageView
 
 /** Reusable Android views for the Stage 2 screen-specific XML layouts. */
 abstract class Stage2PageFragment(@param:LayoutRes private val layoutId: Int) : Fragment() {
@@ -43,6 +45,7 @@ abstract class Stage2PageFragment(@param:LayoutRes private val layoutId: Int) : 
         }
         root.findViewById<View>(R.id.main_notification)?.setOnClickListener { go(R.id.notificationFragment) }
         root.findViewById<View>(R.id.main_profile)?.setOnClickListener { go(R.id.profileFragment) }
+        root.findViewById<ImageView>(R.id.main_profile)?.let(ProfilePhoto::show)
         return root
     }
 

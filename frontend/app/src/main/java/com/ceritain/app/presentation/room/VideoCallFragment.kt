@@ -12,6 +12,7 @@ import com.ceritain.app.presentation.common.Stage2PageFragment
 import com.ceritain.app.presentation.common.Stage2UiState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import androidx.navigation.fragment.findNavController
 
 class VideoCallFragment : Stage2PageFragment(R.layout.fragment_video_call) {
     override fun onViewCreated(view: View, state: Bundle?) {
@@ -70,8 +71,11 @@ class VideoCallFragment : Stage2PageFragment(R.layout.fragment_video_call) {
             }), LinearLayout.LayoutParams(0, -2, 1f))
             bottom.addView(controls, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
             button("Akhiri sesi", bottom) {
-                if (appointment != null) go(R.id.appointmentDetailFragment, "appointmentId", appointment.id)
-                else go(R.id.scheduleFragment)
+                val nav = findNavController()
+                if (!nav.popBackStack(R.id.appointmentDetailFragment, false)) {
+                    nav.navigate(R.id.scheduleFragment)
+                    if (appointment != null) go(R.id.appointmentDetailFragment, "appointmentId", appointment.id)
+                }
             }
         }
     }

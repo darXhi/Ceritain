@@ -1,7 +1,7 @@
 package com.ceritain.app.presentation.profile
 
-import android.widget.ImageView
 import android.widget.LinearLayout
+import com.google.android.material.imageview.ShapeableImageView
 import androidx.lifecycle.lifecycleScope
 import com.ceritain.app.R
 import com.ceritain.app.core.preferences.UserPreferences
@@ -17,8 +17,8 @@ class ProfileFragment : Stage2PageFragment(R.layout.fragment_profile) {
         viewLifecycleOwner.lifecycleScope.launch {
             val prefs = UserPreferences.getInstance(requireContext())
             val preview = Stage2UiState.profilePreview
-            val photo = ImageView(requireContext()).apply {
-                setImageResource(R.drawable.profile_photo)
+            val photo = ShapeableImageView(requireContext()).apply {
+                ProfilePhoto.show(this)
                 contentDescription = "Foto profil"
             }
             val size = (64 * resources.displayMetrics.density).toInt()

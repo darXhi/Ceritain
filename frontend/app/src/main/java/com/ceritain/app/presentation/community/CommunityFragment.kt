@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ImageView
+import com.google.android.material.imageview.ShapeableImageView
+import com.google.android.material.shape.RelativeCornerSize
 import androidx.appcompat.widget.SwitchCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
@@ -61,10 +63,11 @@ class CommunityFragment : Stage2PageFragment(R.layout.fragment_community) {
     private fun postCard(post: Post, refresh: () -> Unit) {
         val box = card()
         val heading = LinearLayout(requireContext()).apply { orientation = LinearLayout.HORIZONTAL }
-        val avatar = ImageView(requireContext()).apply {
+        val avatar = ShapeableImageView(requireContext()).apply {
             background = rounded(R.color.secondary)
-            clipToOutline = true
             scaleType = ImageView.ScaleType.CENTER_CROP
+            shapeAppearanceModel = shapeAppearanceModel.toBuilder()
+                .setAllCornerSizes(RelativeCornerSize(0.5f)).build()
             contentDescription = "Avatar " + post.authorName
         }
         heading.addView(avatar, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginEnd = dp(8) })
