@@ -49,9 +49,7 @@ class LoginFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.btnLogin.setOnClickListener {
-            val username = binding.etUsername.text.toString()
-            val password = binding.etPassword.text.toString()
-            viewModel.login(username, password)
+            findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
         }
 
         binding.tvRegisterLink.setOnClickListener {
