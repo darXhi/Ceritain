@@ -46,9 +46,9 @@
     <color name="mood_happy_accent">#F59E0B</color>
     <color name="mood_happy_stroke">#FFE3B3</color>
 
-    <color name="mood_calm_bg">#E8F5E9</color>
-    <color name="mood_calm_accent">#2E7D32</color>
-    <color name="mood_calm_stroke">#C8E6C9</color>
+    <color name="mood_calm_bg">#FCE0E9</color>
+    <color name="mood_calm_accent">#B84670</color>
+    <color name="mood_calm_stroke">#FADCE7</color>
 
     <color name="mood_tired_bg">#F3EFE0</color>
     <color name="mood_tired_accent">#8D6E63</color>
