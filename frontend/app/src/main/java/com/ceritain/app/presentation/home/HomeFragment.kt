@@ -14,6 +14,7 @@ import com.bumptech.glide.Glide
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.lifecycle.ViewModelProvider
+import com.ceritain.app.R
 import com.ceritain.app.core.preferences.UserPreferences
 import com.ceritain.app.core.preferences.SecureTokenStore
 import com.ceritain.app.presentation.profile.ProfilePhoto
@@ -27,6 +28,14 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private lateinit var viewModel: HomeViewModel
+
+    private data class MoodTheme(
+        val activeBgRes: Int,
+        val activeTextRes: Int,
+        val feedbackBgRes: Int,
+        val feedbackTextRes: Int,
+        val accentColorRes: Int
+    )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
@@ -57,15 +66,24 @@ class HomeFragment : Fragment() {
         viewModel.articles.observe(viewLifecycleOwner) { articles ->
             binding.articleContainer.removeAllViews()
             articles.take(2).forEach { article ->
-                val card = layoutInflater.inflate(com.ceritain.app.R.layout.item_article, binding.articleContainer, false)
-                card.findViewById<TextView>(com.ceritain.app.R.id.tv_category).text = article.category
-                card.findViewById<TextView>(com.ceritain.app.R.id.tv_title).text = article.title
-                card.findViewById<TextView>(com.ceritain.app.R.id.tv_read_time).text = article.readTime
+                val card = layoutInflater.inflate(R.layout.item_article, binding.articleContainer, false)
+                card.findViewById<TextView>(R.id.tv_category).text = article.category
+                card.findViewById<TextView>(R.id.tv_title).text = article.title
+                card.findViewById<TextView>(R.id.tv_read_time).text = article.readTime
                 Glide.with(this).load(article.imageUrl)
-                    .into(card.findViewById<ImageView>(com.ceritain.app.R.id.iv_article_thumb))
+                    .into(card.findViewById<ImageView>(R.id.iv_article_thumb))
                 binding.articleContainer.addView(card)
             }
         }
+
+        val moodThemes = mapOf(
+            binding.moodHappy to MoodTheme(R.color.mood_happy_accent, R.color.white, R.color.mood_happy_bg, R.color.text_heading, R.color.mood_happy_accent),
+            binding.moodCalm to MoodTheme(R.color.mood_calm_accent, R.color.white, R.color.mood_calm_bg, R.color.text_heading, R.color.mood_calm_accent),
+            binding.moodTired to MoodTheme(R.color.mood_tired_accent, R.color.white, R.color.mood_tired_bg, R.color.text_heading, R.color.mood_tired_accent),
+            binding.moodAnxious to MoodTheme(R.color.mood_anxious_accent, R.color.white, R.color.mood_anxious_bg, R.color.text_heading, R.color.mood_anxious_accent),
+            binding.moodSad to MoodTheme(R.color.mood_sad_accent, R.color.white, R.color.mood_sad_bg, R.color.text_heading, R.color.mood_sad_accent)
+        )
+
         val moods = listOf(
             binding.moodHappy to "Hari ini terasa menyenangkan.",
             binding.moodCalm to "Nikmati ketenteraman dan keheningan saat ini.",
@@ -73,28 +91,52 @@ class HomeFragment : Fragment() {
             binding.moodAnxious to "Tarik napas perlahan. Kamu tidak sendirian.",
             binding.moodSad to "Perasaanmu valid. Beri dirimu ruang untuk merasakannya."
         )
+
         fun selectMood(selected: TextView, message: String) {
+            val cornerRadiusDp = 16f * resources.displayMetrics.density
+            val selectedTheme = moodThemes[selected] ?: MoodTheme(R.color.primary, R.color.on_action, R.color.mood_note, R.color.text_primary, R.color.primary)
+
             moods.forEach { (view, _) ->
                 val active = view === selected
+                val theme = moodThemes[view]
                 view.background = GradientDrawable().apply {
-                    cornerRadius = 16f * resources.displayMetrics.density
-                    setColor(ContextCompat.getColor(requireContext(), if (active) com.ceritain.app.R.color.primary else com.ceritain.app.R.color.mood_background))
+                    cornerRadius = cornerRadiusDp
+                    if (active && theme != null) {
+                        setColor(ContextCompat.getColor(requireContext(), theme.activeBgRes))
+                    } else {
+                        setColor(ContextCompat.getColor(requireContext(), R.color.mood_background))
+                    }
                 }
-                view.setTextColor(ContextCompat.getColor(requireContext(), if (active) com.ceritain.app.R.color.on_action else com.ceritain.app.R.color.text_primary))
+                view.setTextColor(ContextCompat.getColor(requireContext(), if (active && theme != null) theme.activeTextRes else R.color.text_primary))
             }
+
             binding.tvMoodFeedback.text = message
+            binding.tvMoodFeedback.background = GradientDrawable().apply {
+                cornerRadius = 14f * resources.displayMetrics.density
+                setColor(ContextCompat.getColor(requireContext(), selectedTheme.feedbackBgRes))
+                setStroke((1 * resources.displayMetrics.density).toInt(), ContextCompat.getColor(requireContext(), selectedTheme.accentColorRes))
+            }
+            binding.tvMoodFeedback.setTextColor(ContextCompat.getColor(requireContext(), selectedTheme.feedbackTextRes))
+
             binding.tvSelectedMood.text = "${selected.text.toString().substringAfter('\n')} Dipilih"
+            binding.tvSelectedMood.background = GradientDrawable().apply {
+                cornerRadius = 48f * resources.displayMetrics.density
+                setColor(ContextCompat.getColor(requireContext(), selectedTheme.feedbackBgRes))
+            }
+            binding.tvSelectedMood.setTextColor(ContextCompat.getColor(requireContext(), selectedTheme.accentColorRes))
         }
+
         moods.forEach { (view, message) -> view.setOnClickListener { selectMood(view, message) } }
         selectMood(binding.moodCalm, moods[1].second)
+
         binding.btnEmergency.setOnClickListener {
             startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:119")))
         }
-        binding.notificationShortcut.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.notificationFragment) }
-        binding.profileShortcut.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.profileFragment) }
-        binding.tvAppointment.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.appointmentDetailFragment) }
-        binding.seeAllSchedule.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.scheduleFragment) }
-        binding.enterConsultationRoom.setOnClickListener { findNavController().navigate(com.ceritain.app.R.id.consultationRoomFragment) }
+        binding.notificationShortcut.setOnClickListener { findNavController().navigate(R.id.notificationFragment) }
+        binding.profileShortcut.setOnClickListener { findNavController().navigate(R.id.profileFragment) }
+        binding.tvAppointment.setOnClickListener { findNavController().navigate(R.id.appointmentDetailFragment) }
+        binding.seeAllSchedule.setOnClickListener { findNavController().navigate(R.id.scheduleFragment) }
+        binding.enterConsultationRoom.setOnClickListener { findNavController().navigate(R.id.consultationRoomFragment) }
     }
 
     override fun onDestroyView() { _binding = null; super.onDestroyView() }

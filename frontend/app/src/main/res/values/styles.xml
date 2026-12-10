@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reusable Glass Card Style -->
+    <style name="CeritainGlassCard">
+        <item name="android:background">@drawable/bg_home_card</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <!-- Solid Surface Card Style -->
+    <style name="CeritainCard">
+        <item name="android:background">@drawable/bg_home_card</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <!-- Primary Button Style -->
+    <style name="CeritainPrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/on_action</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:backgroundTint">@color/primary</item>
+    </style>
+
+    <!-- Secondary Button Style -->
+    <style name="CeritainSecondaryButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:backgroundTint">@color/secondary</item>
+    </style>
+
+    <!-- Screen Title Text Style -->
+    <style name="CeritainTitleText">
+        <item name="android:textColor">@color/text_heading</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

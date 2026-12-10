@@ -2,12 +2,18 @@
 <resources>
     <color name="primary">#F19AB5</color>
     <color name="primary_dark">#F5B4CA</color>
+    <color name="primary_light">#593545</color>
     <color name="secondary">#593545</color>
+    <color name="accent">#493544</color>
     <color name="background">#1D171B</color>
     <color name="surface">#2D242A</color>
+    <color name="surface_glass">#D62D242A</color>
+    <color name="surface_glass_stroke">#33F19AB5</color>
+    <color name="card_stroke">#33FFFFFF</color>
+    <color name="text_heading">#FFF5F8</color>
     <color name="text_primary">#F5E8EE</color>
     <color name="text_secondary">#CBB7C0</color>
-    <color name="text_heading">#FFF5F8</color>
+    <color name="text_muted">#8C7782</color>
     <color name="mood_background">#45313B</color>
     <color name="mood_note">#493641</color>
     <color name="emergency_surface">#50303E</color>
@@ -22,10 +28,34 @@
     <color name="logo_backdrop">#FFF4F7</color>
     <color name="banner_icon_surface">#40FFFFFF</color>
     <color name="notification_dot">#F19AB5</color>
-    <color name="accent">#493544</color>
     <color name="error">#FF9B9B</color>
+
+    <!-- Dynamic Mood Selection Colors (Night) -->
+    <color name="mood_happy_bg">#3E3320</color>
+    <color name="mood_happy_accent">#FBBF24</color>
+    <color name="mood_happy_stroke">#54452B</color>
+
+    <color name="mood_calm_bg">#4D2535</color>
+    <color name="mood_calm_accent">#F19AB5</color>
+    <color name="mood_calm_stroke">#6B3349</color>
+
+    <color name="mood_tired_bg">#38322B</color>
+    <color name="mood_tired_accent">#D7CCC8</color>
+    <color name="mood_tired_stroke">#4A433A</color>
+
+    <color name="mood_anxious_bg">#322A42</color>
+    <color name="mood_anxious_accent">#A78BFA</color>
+    <color name="mood_anxious_stroke">#453A5C</color>
+
+    <color name="mood_sad_bg">#253342</color>
+    <color name="mood_sad_accent">#38BDF8</color>
+    <color name="mood_sad_stroke">#32465C</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
     <color name="divider">#53454D</color>
     <color name="light_gray">#392E35</color>
+    <color name="star_yellow">#FFB800</color>
     <color name="status_green_bg">#264539</color>
     <color name="status_orange_bg">#4B382B</color>
     <color name="status_red_bg">#4A2B33</color>

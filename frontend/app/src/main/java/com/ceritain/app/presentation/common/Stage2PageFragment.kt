@@ -27,9 +27,9 @@ abstract class Stage2PageFragment(@param:LayoutRes private val layoutId: Int) : 
     protected var footer: LinearLayout? = null
     protected fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
     protected fun color(id: Int) = ContextCompat.getColor(requireContext(), id)
-    protected fun rounded(fill: Int, stroke: Int? = null) = GradientDrawable().apply {
+    protected fun rounded(fill: Int, stroke: Int? = R.color.input_stroke, cornerRadiusDp: Int = 18) = GradientDrawable().apply {
         setColor(color(fill))
-        cornerRadius = dp(16).toFloat()
+        cornerRadius = dp(cornerRadiusDp).toFloat()
         if (stroke != null) setStroke(dp(1), color(stroke))
     }
 
@@ -66,8 +66,8 @@ abstract class Stage2PageFragment(@param:LayoutRes private val layoutId: Int) : 
     protected fun card(vararg lines: String, onClick: (() -> Unit)? = null): LinearLayout {
         val box = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(R.color.surface)
-            elevation = dp(1).toFloat()
+            background = rounded(R.color.surface, R.color.input_stroke, 18)
+            elevation = dp(2).toFloat()
             setPadding(dp(16), dp(16), dp(16), dp(16))
         }
         lines.forEachIndexed { i, value ->
@@ -89,20 +89,20 @@ abstract class Stage2PageFragment(@param:LayoutRes private val layoutId: Int) : 
     protected fun actionView(value: String, onClick: () -> Unit, filled: Boolean = true): TextView =
         text(value, 14f, true, if (filled) R.color.on_action else R.color.primary).apply {
             gravity = Gravity.CENTER
-            minHeight = dp(44)
-            background = rounded(if (filled) R.color.primary else R.color.secondary)
-            setPadding(dp(14), dp(9), dp(14), dp(9))
+            minHeight = dp(48)
+            background = rounded(if (filled) R.color.primary else R.color.secondary, if (filled) null else R.color.input_stroke, 14)
+            setPadding(dp(16), dp(10), dp(16), dp(10))
             setOnClickListener { onClick() }
         }
     protected fun input(hint: String, multiline: Boolean = false, target: LinearLayout = content): EditText {
         val view = AppCompatEditText(requireContext()).apply {
             this.hint = hint
             textSize = 14f
-            minHeight = dp(if (multiline) 130 else 48)
+            minHeight = dp(if (multiline) 130 else 50)
             if (multiline) { minLines = 4; gravity = Gravity.TOP }
             setTextColor(color(R.color.text_primary))
             setHintTextColor(color(R.color.text_secondary))
-            background = rounded(R.color.surface, R.color.input_stroke)
+            background = rounded(R.color.surface, R.color.input_stroke, 14)
             setPadding(dp(16), dp(12), dp(16), dp(12))
         }
         target.addView(view, LinearLayout.LayoutParams(-1, -2))
@@ -115,19 +115,19 @@ abstract class Stage2PageFragment(@param:LayoutRes private val layoutId: Int) : 
             val chip = text(value, 12f, true).apply {
                 gravity = Gravity.CENTER
                 minHeight = dp(40)
-                setPadding(dp(10), dp(8), dp(10), dp(8))
+                setPadding(dp(12), dp(8), dp(12), dp(8))
                 setOnClickListener {
                     onSelect(value)
                     row.children().forEach { child ->
                         val active = child === this
-                        child.background = rounded(if (active) R.color.primary else R.color.surface)
+                        child.background = rounded(if (active) R.color.primary else R.color.surface, if (active) null else R.color.input_stroke, 20)
                         (child as TextView).setTextColor(color(if (active) R.color.on_action else R.color.text_primary))
                     }
                 }
             }
             row.addView(chip, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) })
             val active = value == selected
-            chip.background = rounded(if (active) R.color.primary else R.color.surface)
+            chip.background = rounded(if (active) R.color.primary else R.color.surface, if (active) null else R.color.input_stroke, 20)
             chip.setTextColor(color(if (active) R.color.on_action else R.color.text_primary))
         }
         val scroll = HorizontalScrollView(requireContext()).apply {
