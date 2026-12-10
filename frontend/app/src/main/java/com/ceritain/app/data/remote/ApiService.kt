@@ -7,6 +7,7 @@ import com.ceritain.app.data.model.User
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -15,7 +16,10 @@ import retrofit2.http.Query
 interface ApiService {
 
     @POST("auth/login")
-    suspend fun login(@Body request: LoginRequestDto): Response<ApiResponse<AuthResponseDto>>
+    suspend fun login(@Body request: LoginRequestDto): Response<SessionResponseDto>
+
+    @GET("me")
+    suspend fun getMe(@Header("Authorization") authorization: String): Response<ProfileResponseDto>
 
     @POST("auth/register")
     suspend fun register(@Body request: RegisterRequestDto): Response<ApiResponse<Boolean>>
@@ -50,7 +54,7 @@ data class ApiResponse<T>(
 )
 
 data class LoginRequestDto(
-    val username: String,
+    val email: String,
     val password: String
 )
 
