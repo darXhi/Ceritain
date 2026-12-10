@@ -15,9 +15,10 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.lifecycle.ViewModelProvider
 import com.ceritain.app.core.preferences.UserPreferences
+import com.ceritain.app.core.preferences.SecureTokenStore
 import com.ceritain.app.presentation.profile.ProfilePhoto
 import com.ceritain.app.data.repository.DummyArticleRepositoryImpl
-import com.ceritain.app.data.repository.DummyAuthRepositoryImpl
+import com.ceritain.app.data.repository.RailwayAuthRepository
 import com.ceritain.app.data.repository.DummyNotificationRepositoryImpl
 import com.ceritain.app.data.repository.DummyScheduleRepositoryImpl
 import com.ceritain.app.databinding.FragmentHomeBinding
@@ -40,7 +41,7 @@ class HomeFragment : Fragment() {
             @Suppress("UNCHECKED_CAST")
             override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T =
                 HomeViewModel(
-                    DummyAuthRepositoryImpl(prefs), schedule,
+                    RailwayAuthRepository(prefs, SecureTokenStore(requireContext())), schedule,
                     DummyArticleRepositoryImpl(), DummyNotificationRepositoryImpl()
                 ) as T
         }

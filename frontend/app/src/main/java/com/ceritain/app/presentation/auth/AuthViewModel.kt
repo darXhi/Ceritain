@@ -23,9 +23,13 @@ class AuthViewModel(
     val navigationToHome = SingleLiveEvent<Unit>()
     val navigationToLogin = SingleLiveEvent<Unit>()
 
-    fun login(username: String, password: String) {
-        if (username.trim().isEmpty()) {
-            _loginState.value = NetworkResult.Error("Username tidak boleh kosong")
+    fun login(email: String, password: String) {
+        if (email.trim().isEmpty()) {
+            _loginState.value = NetworkResult.Error("Email tidak boleh kosong")
+            return
+        }
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
+            _loginState.value = NetworkResult.Error("Email tidak valid")
             return
         }
         if (password.trim().isEmpty()) {
@@ -35,7 +39,7 @@ class AuthViewModel(
 
         _loginState.value = NetworkResult.Loading
         viewModelScope.launch {
-            val result = authRepository.login(username, password)
+            val result = authRepository.login(email, password)
             _loginState.value = result
             if (result is NetworkResult.Success) {
                 navigationToHome.call()

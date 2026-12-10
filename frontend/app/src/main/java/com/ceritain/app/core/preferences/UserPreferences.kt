@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import com.ceritain.app.data.model.User
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "user_prefs")
 
@@ -61,6 +62,27 @@ class UserPreferences private constructor(private val context: Context) {
 
     val email: Flow<String?> = context.dataStore.data.map { preferences ->
         preferences[KEY_EMAIL]
+    }
+
+    val backendUser: Flow<User?> = context.dataStore.data.map { preferences ->
+        val id = preferences[KEY_USER_ID]
+        val name = preferences[KEY_FULL_NAME]
+        val email = preferences[KEY_EMAIL]
+        if (id != null && name != null && email != null) {
+            User(id, name, email, preferences[KEY_PHONE_NUMBER].orEmpty(), email)
+        } else null
+    }
+
+    suspend fun saveBackendUser(user: User) {
+        context.dataStore.edit { preferences ->
+            preferences[KEY_IS_LOGGED_IN] = true
+            preferences.remove(KEY_TOKEN)
+            preferences[KEY_USER_ID] = user.id
+            preferences[KEY_FULL_NAME] = user.fullName
+            preferences[KEY_USERNAME] = user.username
+            preferences[KEY_PHONE_NUMBER] = user.phoneNumber
+            preferences[KEY_EMAIL] = user.email
+        }
     }
 
     suspend fun saveUserSession(

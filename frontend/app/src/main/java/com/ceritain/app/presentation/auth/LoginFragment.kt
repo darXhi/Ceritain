@@ -12,7 +12,8 @@ import androidx.navigation.fragment.findNavController
 import com.ceritain.app.R
 import com.ceritain.app.core.network.NetworkResult
 import com.ceritain.app.core.preferences.UserPreferences
-import com.ceritain.app.data.repository.DummyAuthRepositoryImpl
+import com.ceritain.app.core.preferences.SecureTokenStore
+import com.ceritain.app.data.repository.RailwayAuthRepository
 import com.ceritain.app.databinding.FragmentLoginBinding
 
 class LoginFragment : Fragment() {
@@ -34,7 +35,7 @@ class LoginFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val userPreferences = UserPreferences.getInstance(requireContext())
-        val authRepository = DummyAuthRepositoryImpl(userPreferences)
+        val authRepository = RailwayAuthRepository(userPreferences, SecureTokenStore(requireContext()))
         val factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
@@ -49,9 +50,9 @@ class LoginFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.btnLogin.setOnClickListener {
-            val username = binding.etUsername.text.toString()
+            val email = binding.etUsername.text.toString()
             val password = binding.etPassword.text.toString()
-            viewModel.login(username, password)
+            viewModel.login(email, password)
         }
 
         binding.tvRegisterLink.setOnClickListener {
@@ -102,7 +103,7 @@ class LoginFragment : Fragment() {
     private fun showForgotPasswordDialog() {
         AlertDialog.Builder(requireContext())
             .setTitle("Lupa Password")
-            .setMessage("Fitur pendaftaran ulang/reset password akan segera hadir. Untuk pengujian dummy, gunakan username: haidar atau user dengan password bebas (minimal 8 karakter).")
+            .setMessage("Fitur reset kata sandi belum tersedia.")
             .setPositiveButton("Mengerti") { dialog, _ -> dialog.dismiss() }
             .show()
     }
